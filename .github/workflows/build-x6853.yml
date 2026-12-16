@@ -51,10 +51,21 @@ jobs:
           MORPHEUS_DEVICE: x6853
         run: python3 build/add_freespace.py out/v16.bin out/v17.bin && sha256sum out/v17.bin
 
+      - name: Zero old font10 area
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          b = bytearray(Path('out/v17.bin').read_bytes())
+          b[0x200+0x1880:0x200+0x2120] = bytes(0x2120-0x1880)
+          Path('out/v17z.bin').write_bytes(b)
+          print(hashlib.sha256(b).hexdigest())
+          PY
+
       - name: v15 Morpheus menu
         env:
           MORPHEUS_DEVICE: x6853
-        run: python3 build/build_morpheus.py out/v17.bin out/v15.bin && sha256sum out/v15.bin
+        run: python3 build/build_morpheus.py out/v17z.bin out/v15.bin && sha256sum out/v15.bin
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
