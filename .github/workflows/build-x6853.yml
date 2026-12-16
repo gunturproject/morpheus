@@ -28,23 +28,23 @@ jobs:
           MORPHEUS_DEVICE: x6853
         run: |
           mkdir -p out
-          python3 -I build/build_bootmenu_v6.py x6853-base.bin out/v6.bin
+          python3 build/build_bootmenu_v6.py x6853-base.bin out/v6.bin
           sha256sum out/v6.bin
 
       - name: v8 fastboot boot
         env:
           MORPHEUS_DEVICE: x6853
-        run: python3 -I build/add_fastboot_boot.py out/v6.bin out/v8.bin && sha256sum out/v8.bin
+        run: python3 build/add_fastboot_boot.py out/v6.bin out/v8.bin && sha256sum out/v8.bin
 
       - name: v11 fastboot fetch
         env:
           MORPHEUS_DEVICE: x6853
-        run: python3 -I build/add_fastboot_fetch.py out/v8.bin out/v11.bin && sha256sum out/v11.bin
+        run: python3 build/add_fastboot_fetch.py out/v8.bin out/v11.bin && sha256sum out/v11.bin
 
       - name: v15 Morpheus menu
         env:
           MORPHEUS_DEVICE: x6853
-        run: python3 -I build/build_morpheus.py out/v11.bin out/v15.bin && sha256sum out/v15.bin
+        run: python3 build/build_morpheus.py out/v11.bin out/v15.bin && sha256sum out/v15.bin
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
