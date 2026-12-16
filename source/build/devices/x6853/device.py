@@ -14,7 +14,7 @@ LK_ARENA_SIZE = 0x12000000
 BASE_SHA = "5478b3a4"
 
 IN_V6 = BASE_SHA
-IN_V8 = "00000000"  # fill from previous build output
+IN_V8 = "af5385f1"
 IN_V11 = "00000000"  # fill from previous build output
 IN_MORPHEUS = "00000000"  # fill from previous build output
 IN_NOBLOW = {}
