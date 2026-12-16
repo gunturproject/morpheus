@@ -126,7 +126,7 @@ EMMC_CARD = 0x136250
 # ---- caves (provisional, from zero runs) ----
 V6_CAVE, V6_CAVE_END = 0x338, 0x1000
 V6_END = 0xc50
-FONT10 = 0xc0b60
+FONT10 = 0x1880
 CAVE2_END = 0x2400
 FBB_CODE = 0xd00
 FETCH_HOOK = 0xd20
