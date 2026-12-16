@@ -1,0 +1,159 @@
+# Morpheus device file: Infinix X6853 / H895, MediaTek MT6789, Fenrir lk (MamoruPatch).
+# Generated from portmap of upstream morpheus-2.1-x6833b.bin into lk_a-3.img.
+NAME = "x6853"
+MODEL = "Infinix X6853 / H895"
+SOC = "MT6789"
+SCREEN_W, SCREEN_H = 1080, 2460
+
+LK_OFF = 0x200
+LK_SIZE = 0xc7568
+CERT2_MIN, CERT2_MAX = 0xc8240, 0xc8670
+VA = 0xffff000050f00000
+TEXT_END = 0xc7568
+LK_ARENA_SIZE = 0x12000000
+BASE_SHA = "5478b3a4"
+
+IN_V6 = BASE_SHA
+IN_V8 = "00000000"  # fill from previous build output
+IN_V11 = "00000000"  # fill from previous build output
+IN_MORPHEUS = "00000000"  # fill from previous build output
+IN_NOBLOW = {}
+IN_FREESPACE = {}
+IN_SDCARD = {}
+IN_SDCARD_STORAGE = {}
+IN_VENDORBOOT = {}
+
+# ---- mapped code addresses (lk-section offsets) ----
+DETECT_KEY = 0x19798
+UDELAY = 0x65f64
+WDT_KICK = 0x41108
+CURTIME = 0xd698
+V_INIT = 0x40d74
+V_CLEAN = 0x40d28
+V_ROWS = 0x40d1c
+V_CURSOR = 0x40bc8
+V_PRINTF = 0x40b04
+SETCOLOR = 0x40c44
+DISP_UPDATE = 0x4e6a8
+HALT = 0x16200
+BOOT_REASON = 0x3460
+CHG_CHECK = 0x15554
+GET_SUFFIX = 0x14dbc
+GET_VBAT = 0x14aec
+GET_SERIAL = 0xd0a4
+WDT_STATUS = 0x128a4
+EXP_TYPE = 0x128d4
+SNPRINTF = 0x66afc
+STRLEN = 0x68524
+STRCMP = 0x68450
+MEMCPY = 0x6812c
+MEMSET = 0x68328
+PRINTF = 0x677b0
+MALLOC = 0x66410
+FREE = 0x66540
+APP_LOAD_MODEM = 0x1d464
+FB_REGISTER = 0x4c80
+FB_PUBLISH = 0x4d44
+FB_OKAY = 0x502c
+FB_FAIL = 0x4ff4
+FB_INFO = 0x4f54
+FB_ACK = 0x4e8c
+FB_CONTINUE = 0x5f40
+FB_LOGO = 0x19be4
+FB_START = 0x5078
+USB_WRITE = 0x970c
+BIO_OPEN = 0x650dc
+BIO_OPEN_LABEL = 0x651d8
+BIO_CLOSE = 0x65168
+BIO_READ = 0x65264
+BIO_WRITE = 0x652d4
+PWRAP = 0x53b2c
+MUTEX_INIT = 0xe470
+MSDC_INIT = 0x21f4c
+MMC_INIT_STAGE1 = 0x22d74
+MMC_INIT_STAGE2_CORE = 0x2339c
+MMC_BIO_REGISTER = 0x24670
+MMC_CMD = 0x205e0
+VMM_ALLOC_PHYSICAL = 0x64d60
+HOOK_MENU = 0xa680
+RET_NORMAL = 0xa684
+RET_SETMODE = 0xa5fc
+HOOK_FB_REGISTER = 0x58ac
+HOOK_FB_FREE = 0x5c2c
+HOOK_AVB_LOAD = 0x54794
+HOOK_MODEM = 0x58d4
+HOOK_FB_LOGO = 0x57bc
+HOOK_FB_START = 0x5c24
+H_CMD = 0x548c
+H_OKAY = 0x503c
+H_FAIL = 0x5010
+H_UNK = 0x53ec
+NOBLOW_SITE = 0xcfbc
+EFUSE_BLOW = 0x338
+FB_STATE = 0xff2050
+FB_VARLIST = 0xff2060
+FB_DL_BASE = 0xff2070
+FB_DL_MAX = 0xff2078
+FB_DL_SIZE = 0xff20b0
+BOOT_MODE = 0xff31f0
+USB_IN_EP = 0xff22b8
+
+# ---- strings / data (lk offsets) ----
+S_LK_EMPTY = 0x8add0
+S_LK_DATA = 0x8be5b
+S_LK_UNKCMD = 0x8add0
+S_LK_NOREPLY = 0x8ade8
+USB_QCR2 = 0xffff000011200808
+KERNEL_ASPACE = 0x1c2b90
+CRASH_REASON_MASK = 0x340000608
+NORMAL_BR_TABLE = 0xc1380
+EXP_TBL = 0xc13a8
+HW_TBL = 0xc14b0
+BR_TBL = 0xc15e4
+OEM_TABLE = 0xc0740
+OEM_ENTRIES = 0
+VIDEO_CTX = 0x1bfdd0
+VIDEO_FG = 0x1bfddc
+VIDEO_BG = 0x1bfde4
+VIDEO_FB = 0x1bfdf8
+LK_FONT8 = 0xa533c
+PWRAP = 0x53b2c
+MUTEX_INIT = 0xe470
+MSDC_SRC_HZ_TBL = 0xc3cf0
+EMMC_HOST = 0x1360f0
+EMMC_CARD = 0x136250
+
+# ---- caves (provisional, from zero runs) ----
+V6_CAVE, V6_CAVE_END = 0x338, 0x1000
+V6_END = 0xc50
+FONT10 = 0x1880
+CAVE2_END = 0x2400
+FBB_CODE = 0xd00
+FETCH_HOOK = 0xd20
+FETCH_CODE, FETCH_CODE_END = 0x8c5bc, 0x8d000
+MORPHEUS_A = (0x338, 0xd00)
+MORPHEUS_B = (0x8c900, 0x8d000)
+MORPHEUS_C = (0xe44, 0xff0)
+MORPHEUS_D = (0x1880, 0x2400)
+MORPHEUS_D3 = (0xc0b60, 0xc1000)
+MORPHEUS_E = (0x2300, 0x2400)
+MORPHEUS_D_STORAGE_END = 0x2300
+FREESPACE = []
+FREESPACE_STUB = 0x5f70
+SD_CODE = []
+SD_RODATA = (0xc0b60, 0xc1000)
+VB_CODE = (0x5fe0, 0x6298)
+VB_NAMES = (0xc0c60, 0xc0e00)
+OVL_OFF, OVL_VA, OVL_MAX = 0x300000, 0xffff00004e000000, 0x40000
+IO_PAGES = []
+SD_CARD_DETECT = (0x10005200, 7)
+
+LK_SYMS = dict(memset=MEMSET, memcpy=MEMCPY, snprintf=SNPRINTF, lk_printf=PRINTF, udelay=UDELAY,
+               malloc=MALLOC, free=FREE, fastboot_info=FB_INFO, fastboot_okay=FB_OKAY, fastboot_fail=FB_FAIL,
+               bio_open=BIO_OPEN, bio_close=BIO_CLOSE, bio_read=BIO_READ, bio_write=BIO_WRITE,
+               bio_open_by_label=BIO_OPEN_LABEL, pwrap=PWRAP, mutex_init=MUTEX_INIT, msdc_init=MSDC_INIT,
+               mmc_init_card_stage1=MMC_INIT_STAGE1, mmc_init_card_stage2_core=MMC_INIT_STAGE2_CORE,
+               mmc_bio_register=MMC_BIO_REGISTER, emmc_host=EMMC_HOST, emmc_card=EMMC_CARD,
+               msdc_src_hz_tbl=MSDC_SRC_HZ_TBL, slot_suffix=GET_SUFFIX, vmm_alloc_physical=VMM_ALLOC_PHYSICAL,
+               kernel_aspace=KERNEL_ASPACE, detect_key=DETECT_KEY, wdt_kick=WDT_KICK, mmc_cmd=MMC_CMD,
+               get_serial=GET_SERIAL, get_vbat=GET_VBAT, cur_ms=CURTIME, platform_halt=HALT)
