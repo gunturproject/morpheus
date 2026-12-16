@@ -1,0 +1,54 @@
+name: Build Morpheus x6853 (no SD/multiboot)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Python dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Prepare base
+        run: cp ../base/x6853-lk.bin x6853-base.bin
+
+      - name: v6 boot menu
+        env:
+          MORPHEUS_DEVICE: x6853
+        run: |
+          mkdir -p out
+          python3 -I build/build_bootmenu_v6.py x6853-base.bin out/v6.bin
+          sha256sum out/v6.bin
+
+      - name: v8 fastboot boot
+        env:
+          MORPHEUS_DEVICE: x6853
+        run: python3 -I build/add_fastboot_boot.py out/v6.bin out/v8.bin && sha256sum out/v8.bin
+
+      - name: v11 fastboot fetch
+        env:
+          MORPHEUS_DEVICE: x6853
+        run: python3 -I build/add_fastboot_fetch.py out/v8.bin out/v11.bin && sha256sum out/v11.bin
+
+      - name: v15 Morpheus menu
+        env:
+          MORPHEUS_DEVICE: x6853
+        run: python3 -I build/build_morpheus.py out/v11.bin out/v15.bin && sha256sum out/v15.bin
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: morpheus-x6853
+          path: source/out/*.bin
+          if-no-files-found: error
