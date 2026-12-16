@@ -41,10 +41,20 @@ jobs:
           MORPHEUS_DEVICE: x6853
         run: python3 build/add_fastboot_fetch.py out/v8.bin out/v11.bin && sha256sum out/v11.bin
 
+      - name: v16 eFuse blow blocked
+        env:
+          MORPHEUS_DEVICE: x6853
+        run: python3 build/add_noblow.py out/v11.bin out/v16.bin && sha256sum out/v16.bin
+
+      - name: v17 freespace
+        env:
+          MORPHEUS_DEVICE: x6853
+        run: python3 build/add_freespace.py out/v16.bin out/v17.bin && sha256sum out/v17.bin
+
       - name: v15 Morpheus menu
         env:
           MORPHEUS_DEVICE: x6853
-        run: python3 build/build_morpheus.py out/v11.bin out/v15.bin && sha256sum out/v15.bin
+        run: python3 build/build_morpheus.py out/v17.bin out/v15.bin && sha256sum out/v15.bin
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
